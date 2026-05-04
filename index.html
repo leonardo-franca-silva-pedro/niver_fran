@@ -432,7 +432,8 @@
     <h2 class="form-headline">💌 Confirme sua Presença</h2>
     <p class="form-sub">Sua presença é o presente mais especial que a Fran pode receber!</p>
 
-    <form id="rsvp-form" novalidate>
+    <form id="rsvp-form" name="rsvp" method="POST" data-netlify="true" novalidate>
+  <input type="hidden" name="form-name" value="rsvp" />
 
       <div class="form-group">
         <label for="name">Nome e Sobrenome (ou Casal) <span class="req">*</span></label>
@@ -566,8 +567,17 @@
     ── */
 
     // Simula envio (substitua por fetch/Netlify conforme necessário)
+    const data = new FormData();
+data.append('form-name', 'rsvp');
+data.append('name', nameVal);
+data.append('phone', phoneInput.value);
+
+fetch('/', { method: 'POST', body: data })
+  .then(() => {
     form.style.display = 'none';
     successMsg.style.display = 'block';
+  })
+  .catch(() => alert('Erro ao enviar. Tente novamente.'));
 
     console.log('RSVP:', { nome: nameVal, telefone: phoneInput.value });
   });
